@@ -1,0 +1,177 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const latest = posts.slice(0, 3);
+
+function readingTime(text = '') {
+	const words = text.trim().split(/\s+/).length;
+	return Math.max(1, Math.ceil(words / 200));
+}
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			main {
+				width: 1100px;
+				max-width: calc(100% - 2em);
+			}
+			.hero {
+				background: linear-gradient(135deg, #0b1b3a, #1d3b7a);
+				color: white;
+				border-radius: 20px;
+				padding: 3rem 2rem;
+				text-align: center;
+				margin-top: 1.5rem;
+			}
+			.hero h1 {
+				color: white;
+				font-size: 2.6rem;
+				margin: 0 0 0.75rem;
+			}
+			.hero p {
+				margin: 0 auto 1.5rem;
+				max-width: 560px;
+				color: #cfdcff;
+				font-size: 1.1rem;
+				line-height: 1.6;
+			}
+			.btn {
+				display: inline-block;
+				background: white;
+				color: #0b1b3a;
+				font-weight: 700;
+				padding: 0.75rem 1.5rem;
+				border-radius: 10px;
+				text-decoration: none;
+			}
+			.stat {
+				margin-top: 1.5rem;
+				color: #9db8ff;
+				font-size: 0.95rem;
+			}
+			h2.section {
+				font-size: 1.6rem;
+				margin: 2.5rem 0 1rem;
+			}
+			.grid {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 1.5rem;
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
+			.card {
+				display: flex;
+				flex-direction: column;
+				height: 100%;
+				background: white;
+				border-radius: 16px;
+				box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+				overflow: hidden;
+				text-decoration: none;
+				transition: 0.2s ease;
+			}
+			.card:hover {
+				transform: translateY(-4px);
+				box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+			}
+			.cover {
+				height: 110px;
+				background: linear-gradient(135deg, #0b1b3a, #1d3b7a);
+			}
+			.body {
+				padding: 1.25rem;
+				display: flex;
+				flex-direction: column;
+				flex: 1;
+			}
+			.title {
+				margin: 0 0 0.5rem;
+				font-size: 1.2rem;
+				line-height: 1.25;
+				color: rgb(var(--black));
+			}
+			.desc {
+				margin: 0 0 1rem;
+				color: rgb(var(--gray));
+				font-size: 0.95rem;
+				line-height: 1.5;
+			}
+			.meta {
+				margin-top: auto;
+				padding-top: 0.75rem;
+				border-top: 1px solid #eee;
+				display: flex;
+				justify-content: space-between;
+				font-size: 0.85rem;
+				color: rgb(var(--gray));
+			}
+			.meta p {
+				margin: 0;
+			}
+			.more {
+				margin: 1.5rem 0 0;
+				text-align: center;
+			}
+			@media (max-width: 900px) {
+				.grid {
+					grid-template-columns: repeat(2, 1fr);
+				}
+			}
+			@media (max-width: 600px) {
+				.grid {
+					grid-template-columns: 1fr;
+				}
+				.hero h1 {
+					font-size: 2rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="hero">
+				<h1>The Daily Read</h1>
+				<p>
+					One article on international relations every day: a summary, new concepts and my own take.
+				</p>
+				<a class="btn" href="/blog">Read the articles</a>
+				<div class="stat">Articles written so far: {posts.length}</div>
+			</section>
+
+			<h2 class="section">Latest articles</h2>
+			<ul class="grid">
+				{latest.map((post) => (
+					<li>
+						<a class="card" href={`/blog/${post.id}/`}>
+							<div class="cover"></div>
+							<div class="body">
+								<h3 class="title">{post.data.title}</h3>
+								<p class="desc">{post.data.description}</p>
+								<div class="meta">
+									<p><FormattedDate date={post.data.pubDate} /></p>
+									<p>{readingTime(post.body)} min read</p>
+								</div>
+							</div>
+						</a>
+					</li>
+				))}
+			</ul>
+			<p class="more"><a href="/blog">View all articles →</a></p>
+		</main>
+		<Footer />
+	</body>
+</html>

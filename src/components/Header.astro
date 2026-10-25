@@ -1,0 +1,54 @@
+---
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+---
+
+<header>
+	<nav>
+		<h2>
+			<a href="/">{SITE_TITLE}</a>
+		</h2>
+		<div class="internal-links">
+			<HeaderLink href="/">Home</HeaderLink>
+			<HeaderLink href="/blog">Daily Read</HeaderLink>
+			<HeaderLink href="/about">About</HeaderLink>
+		</div>
+	</nav>
+</header>
+<style>
+	header {
+		margin: 0;
+		padding: 0 1.5em;
+		background: #0b1b3a;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+	}
+	h2 {
+		margin: 0;
+		font-size: 1.1em;
+	}
+	nav {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1em;
+	}
+	nav :global(a) {
+		padding: 1em 0.5em;
+		color: #ffffff;
+		border-bottom: 4px solid transparent;
+		text-decoration: none;
+	}
+	nav :global(a:hover) {
+		color: #9db8ff;
+	}
+	nav :global(a.active) {
+		color: #ffffff;
+		font-weight: 700;
+		text-decoration: none;
+		border-bottom-color: #4f7cff;
+	}
+	.internal-links {
+		display: flex;
+		gap: 0.5em;
+	}
+</style>

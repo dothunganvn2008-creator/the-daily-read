@@ -1,0 +1,54 @@
+---
+const today = new Date();
+---
+
+<footer>
+	<div class="inner">
+		<p class="brand">The Daily Read</p>
+		<p class="tagline">A daily record of what I read on international relations.</p>
+		<div class="links">
+			<a href="/blog">Daily Read</a>
+			<a href="/about">About</a>
+		</div>
+		<p class="copy">&copy; {today.getFullYear()} The Daily Read. All rights reserved.</p>
+	</div>
+</footer>
+<style>
+	footer {
+		margin-top: 3rem;
+		padding: 2.5rem 1em 3rem;
+		background: #0b1b3a;
+		color: #cfdcff;
+		text-align: center;
+	}
+	.brand {
+		margin: 0 0 0.25rem;
+		font-family: 'Lora', serif;
+		font-size: 1.3rem;
+		font-weight: 700;
+		color: white;
+	}
+	.tagline {
+		margin: 0 0 1.25rem;
+		font-size: 0.95rem;
+	}
+	.links {
+		display: flex;
+		justify-content: center;
+		gap: 1.5rem;
+		margin-bottom: 1.5rem;
+	}
+	.links a {
+		color: white;
+		text-decoration: none;
+		font-weight: 500;
+	}
+	.links a:hover {
+		color: #9db8ff;
+	}
+	.copy {
+		margin: 0;
+		font-size: 0.85rem;
+		color: #9db8ff;
+	}
+</style>

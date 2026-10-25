@@ -1,0 +1,150 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} />
+		<style>
+			main {
+				width: 820px;
+				max-width: calc(100% - 2em);
+				margin: 0 auto;
+				padding: 1em 0 3em;
+			}
+			.crumbs {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+				align-items: center;
+				padding: 1rem 0;
+				font-size: 0.9rem;
+				color: rgb(var(--gray));
+				border-bottom: 1px solid #e5e7ef;
+			}
+			.crumbs a {
+				color: rgb(var(--gray));
+				text-decoration: none;
+			}
+			.crumbs a:hover {
+				color: #1d3b7a;
+			}
+			.crumbs .current {
+				color: rgb(var(--black));
+				font-weight: 600;
+			}
+			.hero-image img {
+				display: block;
+				width: 100%;
+				height: auto;
+				margin: 1.5rem 0 0;
+				border-radius: 12px;
+			}
+			.head {
+				padding: 2rem 0 1rem;
+			}
+			.date {
+				color: rgb(var(--gray));
+				font-size: 0.9rem;
+				margin-bottom: 0.75rem;
+			}
+			.last-updated-on {
+				font-style: italic;
+			}
+			h1.post-title {
+				margin: 0 0 1rem;
+				font-size: 2.4rem;
+				line-height: 1.15;
+				color: rgb(var(--black));
+			}
+			.lede {
+				margin: 0;
+				font-size: 1.15rem;
+				line-height: 1.6;
+				color: rgb(var(--gray));
+			}
+			.prose {
+				color: rgb(var(--gray-dark));
+				line-height: 1.75;
+				font-size: 1.05rem;
+			}
+			.prose :global(h2) {
+				margin: 2.2rem 0 0.75rem;
+				font-size: 1.5rem;
+				color: #0b1b3a;
+			}
+			.prose :global(ul) {
+				padding-left: 1.3rem;
+			}
+			.prose :global(li) {
+				margin-bottom: 0.4rem;
+			}
+			.prose :global(hr) {
+				margin: 2.5rem 0 0;
+				border: none;
+				border-top: 1px solid #e5e7ef;
+			}
+			.back {
+				margin-top: 3rem;
+				padding-top: 1.5rem;
+				border-top: 1px solid #e5e7ef;
+			}
+			.back a {
+				color: #1d3b7a;
+				font-weight: 600;
+				text-decoration: none;
+			}
+			@media (max-width: 600px) {
+				h1.post-title {
+					font-size: 1.8rem;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<Header />
+		<main>
+			<nav class="crumbs" aria-label="Breadcrumb">
+				<a href="/">Home</a>
+				<span>/</span>
+				<a href="/blog">Daily Read</a>
+				<span>/</span>
+				<span class="current">{title}</span>
+			</nav>
+			<article>
+				<div class="hero-image">
+					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
+				</div>
+				<div class="head">
+					<div class="date">
+						<FormattedDate date={pubDate} />
+						{updatedDate && (
+							<div class="last-updated-on">
+								Last updated on <FormattedDate date={updatedDate} />
+							</div>
+						)}
+					</div>
+					<h1 class="post-title">{title}</h1>
+					<p class="lede">{description}</p>
+				</div>
+				<div class="prose">
+					<slot />
+				</div>
+				<div class="back">
+					<a href="/blog">← Back to all articles</a>
+				</div>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>
